@@ -8,28 +8,28 @@
     "plans": [
       {
         "id": "coursera-own-email-12m",
-        "name": "Own Email (12M Warranty)",
+        "name": "Own Email (12-Month Warranty)",
         "duration": "12 Months",
         "price": {
-          "LK": "LKR 3,900/=",
+          "LK": "LKR 3,950/=",
           "GLOBAL": ".82"
         },
-        "description": "Coursera Plus activated on your personal email with full 12 Months replacement warranty and accredited certificates issued in your name.",
+        "description": "Coursera Plus activated on your personal email with a replacement warranty for the full 12 months and accredited certificates issued in your name.",
         "activation": "Own Email Activation",
         "available": true,
         "image": "/assets/products/coursera-plus-12-month-learning-bundle.png"
       },
       {
         "id": "coursera-readymade-12m",
-        "name": "Ready-Made (3M Warranty)",
+        "name": "Ready-Made (1-Month Warranty)",
         "duration": "12 Months",
         "price": {
-          "LK": "LKR 1,900/=",
+          "LK": "LKR 1,500/=",
           "GLOBAL": ".76"
         },
-        "description": "Coursera Plus pre-configured ready-to-learn account delivered instantly with 3 Months replacement warranty.",
+        "description": "Ready-made Coursera Plus account with 12 months of access and a 1-month replacement warranty.",
         "activation": "Ready-Made Account",
-        "available": false,
+        "available": true,
         "image": "/assets/products/coursera-plus-12-month-learning-bundle.png"
       }
     ],
@@ -39,13 +39,13 @@
       "Earn accredited certificates issued directly in your own name",
       "Google, Meta, IBM, Stanford professional certificates & degrees",
       "12-month full unlimited learning access on all devices",
-      "Own Email: 12-Month full replacement warranty (LKR 3,900/=)",
-      "Ready-Made Account: 3-Month replacement warranty (LKR 1,900/=)",
+      "Own Email: 12-month replacement warranty (LKR 3,950/=)",
+      "Ready-Made Account: 1-month replacement warranty (LKR 1,500/=)",
       "🔥 #1 Most Selling E-Learning Product — 300+ Successful Orders"
     ],
     "notes": [
-      "Own Email Activation: LKR 3,900/= with 12 Months full replacement warranty guarantee.",
-      "Ready-Made Account: LKR 1,900/= with 3 Months replacement warranty guarantee.",
+      "Own Email Activation: LKR 3,950/= with a replacement warranty for the full 12 months.",
+      "Ready-Made Account: LKR 1,500/= for 12 months of access with a 1-month replacement warranty.",
       "Instant delivery after payment confirmation with dedicated customer support."
     ],
     "image": "/assets/products/coursera-plus-12-month-learning-bundle.png",

@@ -13,8 +13,8 @@ export default function ContactPage() {
           className="text-center mb-12"
         >
           <div className="section-label mb-3">Contact</div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">Get in Touch</h1>
-          <p className="text-slate-400 text-lg">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-4">Get in Touch</h1>
+          <p className="text-slate-600 dark:text-slate-400 text-lg">
             The fastest way to reach us is via WhatsApp. We're happy to help with product selection, ordering and support.
           </p>
         </motion.div>
@@ -28,17 +28,17 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="flex items-center gap-3 p-4 sm:gap-5 sm:p-6 bg-slate-900 border border-white/10 rounded-2xl hover:shadow-lg hover:border-green-200 transition-all duration-300 group"
+            className="flex items-center gap-3 p-4 sm:gap-5 sm:p-6 bg-white border border-slate-200 dark:bg-slate-900 dark:border-white/10 rounded-2xl hover:shadow-lg hover:border-green-200 transition-all duration-300 group"
           >
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform">
               <MessageCircle size={24} />
             </div>
             <div>
-              <div className="text-xs text-gray-400 font-medium uppercase tracking-wide mb-1">WhatsApp</div>
-              <div className="text-lg font-bold text-white group-hover:text-green-600 transition-colors">
+              <div className="text-xs text-slate-600 dark:text-gray-400 font-medium uppercase tracking-wide mb-1">WhatsApp</div>
+              <div className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-green-600 transition-colors">
                 {storeConfig.whatsappNumber}
               </div>
-              <div className="text-sm text-slate-400">Tap to open WhatsApp →</div>
+              <div className="text-sm text-slate-600 dark:text-slate-400">Tap to open WhatsApp →</div>
             </div>
           </motion.a>
 
@@ -51,17 +51,17 @@ export default function ContactPage() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="flex items-center gap-3 p-4 sm:gap-5 sm:p-6 bg-slate-900 border border-white/10 rounded-2xl hover:shadow-lg hover:border-blue-200 transition-all duration-300 group"
+              className="flex items-center gap-3 p-4 sm:gap-5 sm:p-6 bg-white border border-slate-200 dark:bg-slate-900 dark:border-white/10 rounded-2xl hover:shadow-lg hover:border-blue-200 transition-all duration-300 group"
             >
               <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform">
                 <ExternalLink size={24} />
               </div>
               <div>
-                <div className="text-xs text-gray-400 font-medium uppercase tracking-wide mb-1">Facebook</div>
-                <div className="text-lg font-bold text-white group-hover:text-blue-600 transition-colors">
+                <div className="text-xs text-slate-600 dark:text-gray-400 font-medium uppercase tracking-wide mb-1">Facebook</div>
+                <div className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors">
                   DigitalStoreLK
                 </div>
-                <div className="text-sm text-slate-400">Visit our Facebook page →</div>
+                <div className="text-sm text-slate-600 dark:text-slate-400">Visit our Facebook page →</div>
               </div>
             </motion.a>
           )}

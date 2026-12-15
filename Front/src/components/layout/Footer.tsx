@@ -26,7 +26,7 @@ export default function Footer() {
               <div className="text-base font-extrabold text-slate-900 dark:text-white leading-tight">
                 DigitalStore
               </div>
-              <div className="text-[10px] text-slate-400 dark:text-slate-500 font-medium">
+              <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
                 Your Digital Needs, Our Priority
               </div>
             </div>
@@ -38,7 +38,7 @@ export default function Footer() {
               href={storeConfig.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-white transition-colors"
+              className="flex items-center gap-1.5 hover:text-blue-600 dark:hover:text-white transition-colors"
             >
               <div className="w-5 h-5 rounded-full bg-emerald-600/20 text-emerald-400 flex items-center justify-center">
                 <WhatsAppColorIcon className="w-3.5 h-3.5" />
@@ -50,7 +50,7 @@ export default function Footer() {
               href="https://digitalstorelk.netlify.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-white transition-colors"
+              className="flex items-center gap-1.5 hover:text-blue-600 dark:hover:text-white transition-colors"
             >
               <div className="w-5 h-5 rounded-full bg-blue-600/20 text-blue-400 flex items-center justify-center">
                 <Globe size={12} />
@@ -62,7 +62,7 @@ export default function Footer() {
               href={storeConfig.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-white transition-colors"
+              className="flex items-center gap-1.5 hover:text-blue-600 dark:hover:text-white transition-colors"
             >
               <div className="w-5 h-5 rounded-full bg-indigo-600/20 text-indigo-400 flex items-center justify-center font-bold text-[10px]">
                 f
@@ -72,7 +72,7 @@ export default function Footer() {
           </div>
 
           {/* 3. Right: Quick category links or Tagline */}
-          <div className="text-right text-xs text-slate-400 font-serif italic">
+          <div className="text-right text-xs text-slate-500 dark:text-slate-400 font-serif italic">
             Your Digital Partner in Sri Lanka <Heart size={12} className="inline text-blue-400 fill-blue-400 ml-0.5" />
           </div>
         </div>

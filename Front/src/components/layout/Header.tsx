@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { ChevronDown, Menu, Search, ShoppingCart, X } from 'lucide-react';
+import { ChevronDown, Menu, Moon, Sun, Search, ShoppingCart, X } from 'lucide-react';
+import { useThemeStore } from '@/stores/themeStore';
 import config from '@/config/storeConfig.json';
 import categories from '@/data/categories.json';
 import { useCartStore } from '@/stores/cartStore';
@@ -10,6 +11,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const { totalCount, openCart } = useCartStore();
   const { pathname } = useLocation();
+  const { theme, toggleTheme } = useThemeStore();
   const navigate = useNavigate();
 
   return (
@@ -47,9 +49,13 @@ export default function Header() {
           <button aria-label="Search"><Search size={18} /></button>
           <input name="q" type="search" aria-label="Search products" placeholder="Search products…" />
         </form>
+        <button className="theme-toggle" onClick={toggleTheme}
+          aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}>
+          {theme === 'light' ? <Moon size={19} /> : <Sun size={20} />}
+        </button>
         <button className="shop-cart" aria-label={`Cart, ${totalCount()} items`}
           onClick={() => { setOpen(false); openCart(); }}>
-          <ShoppingCart size={19} /> Cart <span>{totalCount()}</span>
+          <ShoppingCart size={19} /> <b>Cart</b> <span key={totalCount()}>{totalCount()}</span>
         </button>
         <button className="shop-menu" aria-expanded={open} aria-controls="shop-nav"
           aria-label="Toggle navigation" onClick={() => setOpen(!open)}>

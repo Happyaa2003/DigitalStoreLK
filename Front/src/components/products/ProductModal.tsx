@@ -26,12 +26,8 @@ export default function ProductModal({
 }: ProductModalProps) {
   const [selectedPlanIndex, setSelectedPlanIndex] = useState(initialPlanIndex);
   const { region: storeRegion } = usePricingStore();
-  const { addItem } = useCartStore();
+  const { addItem, openCart } = useCartStore();
   const region = propRegion || storeRegion;
-
-  useEffect(() => {
-    setSelectedPlanIndex(initialPlanIndex);
-  }, [product?.id, initialPlanIndex]);
 
   useEffect(() => {
     if (product) {
@@ -66,6 +62,8 @@ export default function ProductModal({
   const handleAddToCart = () => {
     if (isOutOfStock) return;
     addItem(product, selectedPlan, 1);
+    onClose();
+    openCart();
   };
 
   return (
@@ -95,10 +93,11 @@ export default function ProductModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.97 }}
             transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-            className="relative w-full sm:max-w-xl max-h-[90vh] sm:max-h-[85vh] bg-white dark:bg-[#0c1527] text-slate-900 dark:text-white sm:rounded-3xl rounded-t-3xl overflow-hidden flex flex-col shadow-2xl border border-slate-200 dark:border-white/10"
+            className="product-dialog relative w-full sm:max-w-xl max-h-[92dvh] sm:max-h-[90dvh] bg-white dark:bg-[#0c1527] text-slate-900 dark:text-white sm:rounded-3xl rounded-t-3xl overflow-hidden flex flex-col shadow-2xl border border-slate-200 dark:border-white/10"
           >
             {/* Close button */}
             <button
+              autoFocus
               onClick={onClose}
               id="product-modal-close"
               className="absolute top-4 right-4 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer"
@@ -108,8 +107,8 @@ export default function ProductModal({
             </button>
 
             {/* Header image preview — 1:1 Aspect Ratio */}
-            <div className="relative flex-shrink-0 w-full flex items-center justify-center bg-slate-50 dark:bg-black/30 p-4 sm:p-5 border-b border-slate-100 dark:border-white/10">
-              <div className="w-40 h-40 sm:w-48 sm:h-48 aspect-square rounded-2xl overflow-hidden bg-slate-900/5 dark:bg-black/40 border border-slate-200/60 dark:border-white/10 shadow-inner flex items-center justify-center p-2 relative">
+            <div className="relative flex-shrink-0 w-full flex items-center justify-center bg-slate-50 dark:bg-black/30 p-3 sm:p-4 border-b border-slate-100 dark:border-white/10">
+              <div className="dialog-preview aspect-square rounded-2xl overflow-hidden bg-slate-900/5 dark:bg-black/40 border border-slate-200/60 dark:border-white/10 shadow-inner flex items-center justify-center p-2 relative">
                 <img
                   src={currentImage}
                   alt={product.name}
@@ -126,7 +125,7 @@ export default function ProductModal({
             </div>
 
             {/* Scrollable details body */}
-            <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
               <div>
                 <div className="flex items-center gap-2 mb-2">
                   <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 uppercase tracking-wider">
@@ -149,7 +148,7 @@ export default function ProductModal({
               {/* Plans selection (if more than 1) */}
               {product.plans.length > 1 && (
                 <div>
-                  <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5">
+                  <p className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-2.5">
                     Select Plan
                   </p>
                   <div className="grid grid-cols-2 gap-2">
@@ -158,6 +157,7 @@ export default function ProductModal({
                       return (
                         <button
                           key={plan.id}
+                          aria-pressed={selectedPlanIndex === idx}
                           onClick={() => setSelectedPlanIndex(idx)}
                           className={cn(
                             'p-3 rounded-2xl border text-left transition-all cursor-pointer',
@@ -177,10 +177,14 @@ export default function ProductModal({
                 </div>
               )}
 
+              {selectedPlan?.duration && (
+                <p className="text-sm font-bold">Duration &middot; {selectedPlan.duration}</p>
+              )}
+
               {/* Price & Activation Info Box */}
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-black/30 border border-slate-200/80 dark:border-white/10 flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
+                  <span className="text-[10px] uppercase font-bold text-slate-600 dark:text-slate-400 tracking-wider">
                     Price
                   </span>
                   <div className="text-xl font-black text-slate-900 dark:text-white">
@@ -194,7 +198,7 @@ export default function ProductModal({
 
                 {selectedPlan.activation && (
                   <div className="text-right">
-                    <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
+                    <span className="text-[10px] uppercase font-bold text-slate-600 dark:text-slate-400 tracking-wider">
                       Activation
                     </span>
                     <div className="text-xs font-bold text-blue-600 dark:text-blue-400">
@@ -207,7 +211,7 @@ export default function ProductModal({
               {/* Features list */}
               {product.features && product.features.length > 0 && (
                 <div>
-                  <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
+                  <p className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-2">
                     What's Included
                   </p>
                   <ul className="space-y-2">
@@ -223,7 +227,7 @@ export default function ProductModal({
             </div>
 
             {/* Action buttons footer */}
-            <div className="p-4 sm:p-5 border-t border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-[#070e1c] flex flex-col sm:flex-row gap-2.5">
+            <div className="dialog-actions p-3 sm:p-5 border-t border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-[#070e1c]">
               {isOutOfStock ? (
                 <button
                   disabled
@@ -248,7 +252,7 @@ export default function ProductModal({
                 className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-md shadow-emerald-600/20 transition-all"
               >
                 <WhatsAppIcon className="w-4 h-4 fill-white flex-shrink-0" />
-                <span>{isOutOfStock ? 'Inquire on WhatsApp' : 'Order on WhatsApp'}</span>
+                <span>{isOutOfStock ? 'Ask on WhatsApp' : 'WhatsApp'}</span>
               </a>
 
               <a
@@ -258,7 +262,7 @@ export default function ProductModal({
                 className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs shadow-md shadow-blue-600/20 transition-all"
               >
                 <TelegramIcon className="w-4 h-4 fill-white flex-shrink-0" />
-                <span>{isOutOfStock ? 'Inquire on Telegram' : 'Order on Telegram'}</span>
+                <span>{isOutOfStock ? 'Ask on Telegram' : 'Telegram'}</span>
               </a>
             </div>
           </motion.div>

@@ -22,7 +22,7 @@ export default function CategoryPage() {
   if (!category && slug) {
     return (
       <div className="section-pad container-main text-center">
-        <h1 className="text-2xl font-bold text-white mb-3">Category not found</h1>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">Category not found</h1>
         <Link to="/" className="btn-primary inline-flex">Back to Home</Link>
       </div>
     );
@@ -33,15 +33,15 @@ export default function CategoryPage() {
       <div className="container-main">
         {/* Breadcrumb */}
         <div className="mb-8">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors mb-6">
+          <Link to="/" className="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 transition-colors mb-6">
             <ArrowLeft size={15} />
             Back to Home
           </Link>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-2">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-2">
             {category?.name ?? categoryLabels[slug ?? ''] ?? 'Products'}
           </h1>
           {category?.description && (
-            <p className="text-slate-400 text-lg">{category.description}</p>
+            <p className="text-slate-600 dark:text-slate-400 text-lg">{category.description}</p>
           )}
         </div>
 

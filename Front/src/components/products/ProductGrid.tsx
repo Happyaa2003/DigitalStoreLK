@@ -1,5 +1,5 @@
-import { useState, useEffect, useMemo, useCallback } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useState, useMemo, useCallback, useDeferredValue } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X, ChevronDown } from 'lucide-react';
 import type { Product } from '@/types';
@@ -40,45 +40,33 @@ export default function ProductGrid({
   limit,
 }: ProductGridProps) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const urlQuery = searchParams.get('q') || '';
-  const [query, setQuery] = useState(urlQuery);
-  const [category, setCategory] = useState(initialCategory);
+  const query = searchParams.get('q') || '';
+  const deferredQuery = useDeferredValue(query);
+  const navigate = useNavigate();
+  const category = searchParams.get('category') || initialCategory;
+  const changeCategory = (next: string) => {
+    const params = new URLSearchParams(searchParams);
+    if (next === 'all') params.delete('category');
+    else params.set('category', next);
+    navigate({ pathname: '/products', search: params.toString() });
+  };
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [selectedPlanIndex, setSelectedPlanIndex] = useState<number>(0);
   const { region } = usePricingStore();
   const { products } = useProductStore();
 
-  // Sync state whenever URL search param changes
-  useEffect(() => {
-    if (urlQuery !== query) {
-      setQuery(urlQuery);
-      if (urlQuery) {
-        setCategory('all');
-      }
-    }
-  }, [urlQuery]);
-
-  const handleQueryChange = (val: string) => {
-    setQuery(val);
-    const newParams = new URLSearchParams(searchParams);
-    if (val.trim()) {
-      newParams.set('q', val.trim());
-    } else {
-      newParams.delete('q');
-    }
-    setSearchParams(newParams, { replace: true });
+  const handleQueryChange = (value: string) => {
+    const params = new URLSearchParams(searchParams);
+    if (value) params.set('q', value);
+    else params.delete('q');
+    setSearchParams(params, { replace: true });
   };
 
-  const handleClearQuery = () => {
-    setQuery('');
-    const newParams = new URLSearchParams(searchParams);
-    newParams.delete('q');
-    setSearchParams(newParams, { replace: true });
-  };
+  const handleClearQuery = () => handleQueryChange('');
 
   const filtered = useMemo(() => {
-    const qRaw = query.trim().toLowerCase();
+    const qRaw = deferredQuery.trim().toLowerCase();
     const qClean = qRaw.replace(/[\s\-_]+/g, '');
 
     let result = products.filter((p) => {
@@ -135,6 +123,11 @@ export default function ProductGrid({
       }
 
       if (sortBy === 'featured') {
+        if (qRaw) {
+          const aMatch = a.name.toLowerCase().includes(qRaw);
+          const bMatch = b.name.toLowerCase().includes(qRaw);
+          if (aMatch !== bMatch) return aMatch ? -1 : 1;
+        }
         if (a.featured && !b.featured) return -1;
         if (!a.featured && b.featured) return 1;
         return (a.order ?? 99) - (b.order ?? 99);
@@ -147,7 +140,7 @@ export default function ProductGrid({
 
     if (limit) return result.slice(0, limit);
     return result;
-  }, [query, category, sortBy, region, limit, products]);
+  }, [deferredQuery, category, sortBy, region, limit, products]);
 
   const handleViewDetails = useCallback((product: Product, planIndex = 0) => {
     setSelectedProduct(product);
@@ -156,9 +149,9 @@ export default function ProductGrid({
 
   return (
     <>
-      <div className="py-6">
+      <div className="catalog">
         {showHeading && (
-          <div className="text-center mb-8">
+          <div className="text-center mb-5">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2">
               All Digital Products
             </h2>
@@ -177,9 +170,9 @@ export default function ProductGrid({
                 className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
               />
               <input
-                id="product-search"
+                aria-label="Search catalog" id="product-search"
                 type="text"
-                placeholder="Search products, AI tools, licenses, subscriptions…"
+                placeholder="Search name, plan or category..."
                 value={query}
                 onChange={(e) => handleQueryChange(e.target.value)}
                 className="w-full pl-12 pr-10 py-3 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-white/10 transition-all"
@@ -203,7 +196,8 @@ export default function ProductGrid({
                   <button
                     key={cat.id}
                     id={`filter-${cat.id}`}
-                    onClick={() => setCategory(cat.id)}
+                    aria-pressed={category === cat.id}
+                    onClick={() => changeCategory(cat.id)}
                     className={cn(
                       'px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all duration-200',
                       category === cat.id
@@ -219,7 +213,7 @@ export default function ProductGrid({
               {/* Sort dropdown */}
               <div className="relative">
                 <select
-                  id="product-sort"
+                  aria-label="Sort products" id="product-sort"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
                   className="appearance-none pl-3.5 pr-8 py-1.5 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-300 focus:outline-none focus:border-blue-500 cursor-pointer"
@@ -238,7 +232,7 @@ export default function ProductGrid({
 
         {/* Results count */}
         {showFilters && (
-          <div className="mb-4 text-xs font-semibold text-slate-400">
+          <div role="status" className="mb-4 text-xs font-semibold text-slate-600 dark:text-slate-400">
             {filtered.length} product{filtered.length !== 1 ? 's' : ''} found
           </div>
         )}
@@ -248,7 +242,7 @@ export default function ProductGrid({
           {filtered.length > 0 ? (
             <motion.div
               layout
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+              className="product-list"
             >
               {filtered.map((product) => (
                 <ProductCard
@@ -270,7 +264,7 @@ export default function ProductGrid({
                 Try adjusting your search query or filter.
               </p>
               <button
-                onClick={() => { handleClearQuery(); setCategory('all'); }}
+                onClick={() => { navigate('/products'); }}
                 className="px-4 py-2 bg-blue-600 text-white rounded-full text-xs font-bold shadow-sm"
               >
                 Clear Filters

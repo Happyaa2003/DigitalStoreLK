@@ -13,7 +13,7 @@ TABLE OF CONTENTS & QUICK PRICE INDEX
 --------------------------------------------------------------------------------
 No.  Product Name                    Category            Starting Price (LK / GLOBAL)
 --------------------------------------------------------------------------------
-1.   Coursera Plus                   Education           LKR 3,900/= | .82
+1.   Coursera Plus                   Education           LKR 3,950/= | .82
 2.   ChatGPT Plus                    AI & Productivity   LKR 3,500/= | $10.61
 3.   Windows 11 Pro                  Developer Tools     LKR 500/= | $1.50
 4.   Adobe Creative Cloud            Subscriptions       LKR 2,500/= | $7.50
@@ -94,22 +94,22 @@ Full Description:
 
 AVAILABLE PLANS & PRICING:
   ----------------------------------------------------------------------------
-  Plan 1: Own Email (12M Warranty) (Plan ID: coursera-own-email-12m)
+  Plan 1: Own Email (12-Month Warranty) (Plan ID: coursera-own-email-12m)
   Duration:             12 Months
-  Sri Lanka Price:      LKR 3,900/=
+  Sri Lanka Price:      LKR 3,950/=
   Global Price:         .82
   Plan Activation:      Own Email Activation
   Plan Availability:    Available
-  Plan Description:     Coursera Plus activated on your personal email with full 12 Months replacement warranty and accredited certificates issued in your name.
+  Plan Description:     Coursera Plus activated on your personal email with a replacement warranty for the full 12 months and accredited certificates issued in your name.
   Plan Specific Image:  /assets/products/coursera-plus-12-month-learning-bundle.png
   ----------------------------------------------------------------------------
-  Plan 2: Ready-Made (3M Warranty) (Plan ID: coursera-readymade-12m)
+  Plan 2: Ready-Made (1-Month Warranty) (Plan ID: coursera-readymade-12m)
   Duration:             12 Months
-  Sri Lanka Price:      LKR 1,900/=
+  Sri Lanka Price:      LKR 1,500/=
   Global Price:         .76
   Plan Activation:      Ready-Made Account
-  Plan Availability:    Unavailable
-  Plan Description:     Coursera Plus pre-configured ready-to-learn account delivered instantly with 3 Months replacement warranty.
+  Plan Availability:    Available
+  Plan Description:     Ready-made Coursera Plus account with 12 months of access and a 1-month replacement warranty.
   Plan Specific Image:  /assets/products/coursera-plus-12-month-learning-bundle.png
   ----------------------------------------------------------------------------
 
@@ -118,13 +118,13 @@ Key Features & Inclusions:
   • Earn accredited certificates issued directly in your own name
   • Google, Meta, IBM, Stanford professional certificates & degrees
   • 12-month full unlimited learning access on all devices
-  • Own Email: 12-Month full replacement warranty (LKR 3,900/=)
-  • Ready-Made Account: 3-Month replacement warranty (LKR 1,900/=)
+  • Own Email: 12-month replacement warranty (LKR 3,950/=)
+  • Ready-Made Account: 1-month replacement warranty (LKR 1,500/=)
   • 🔥 #1 Most Selling E-Learning Product — 300+ Successful Orders
 
 Important Notes, Instructions & Warranty Policies:
-  * Own Email Activation: LKR 3,900/= with 12 Months full replacement warranty guarantee.
-  * Ready-Made Account: LKR 1,900/= with 3 Months replacement warranty guarantee.
+  * Own Email Activation: LKR 3,950/= with a replacement warranty for the full 12 months.
+  * Ready-Made Account: LKR 1,500/= for 12 months of access with a 1-month replacement warranty.
   * Instant delivery after payment confirmation with dedicated customer support.
 
 

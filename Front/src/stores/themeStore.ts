@@ -1,34 +1,21 @@
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 
-type Theme = 'dark';
+type Theme = 'light' | 'dark';
 
 interface ThemeStore {
   theme: Theme;
   toggleTheme: () => void;
-  setTheme: (theme: Theme) => void;
 }
 
-// DigitalStoreLK is pure dark mode only
-function applyDarkTheme() {
-  const root = document.documentElement;
-  root.classList.add('dark');
-  root.setAttribute('data-theme', 'dark');
-  try {
-    localStorage.setItem('digitalstorelk_theme', 'dark');
-  } catch {
-    // ignore
-  }
-}
-
-// Always apply dark mode immediately on file load
-applyDarkTheme();
-
-export const useThemeStore = create<ThemeStore>(() => ({
-  theme: 'dark',
-  toggleTheme: () => {
-    applyDarkTheme();
-  },
-  setTheme: () => {
-    applyDarkTheme();
-  },
-}));
+export const useThemeStore = create<ThemeStore>()(
+  persist(
+    (set) => ({
+      theme: 'light',
+      toggleTheme: () => set(({ theme }) => ({
+        theme: theme === 'light' ? 'dark' : 'light',
+      })),
+    }),
+    { name: 'digitalstorelk-appearance' }
+  )
+);

@@ -1,4 +1,7 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useLayoutEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { useThemeStore } from '@/stores/themeStore';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import WhatsAppButton from '@/components/products/WhatsAppButton';
@@ -26,29 +29,39 @@ import AdminMedia from '@/pages/admin/AdminMedia';
 import CartDrawer from '@/components/cart/CartDrawer';
 
 function PublicLayout() {
+  const theme = useThemeStore(state => state.theme);
+  const { pathname } = useLocation();
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname]);
+
   return (
-    <div className="storefront">
-      <Header />
-      <main>
-        <Routes>
-          <Route index element={<HomePage />} />
-          <Route path="products" element={<ProductsPage />} />
-          <Route path="category/:slug" element={<CategoryPage />} />
-          <Route path="faq" element={<FAQPage />} />
-          <Route path="contact" element={<ContactPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </main>
-      <Footer />
-      <CartDrawer />
-      <WhatsAppButton />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className={`storefront ${theme}`} data-theme={theme}>
+        <Header />
+        <main>
+          <Routes>
+            <Route index element={<HomePage />} />
+            <Route path="products" element={<ProductsPage />} />
+            <Route path="category/:slug" element={<CategoryPage />} />
+            <Route path="faq" element={<FAQPage />} />
+            <Route path="contact" element={<ContactPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </main>
+        <Footer />
+        <CartDrawer />
+        <WhatsAppButton />
+      </div>
+    </MotionConfig>
   );
 }
 
 export default function App() {
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
+    // Keep URL-backed search input updates synchronous with each keystroke.
+    <BrowserRouter useTransitions={false} basename={import.meta.env.BASE_URL}>
       <Routes>
         {/* Admin login — no layout wrapper */}
         <Route path="/admin/login" element={<AdminLoginPage />} />
