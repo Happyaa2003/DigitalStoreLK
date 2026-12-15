@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Star, ShoppingCart, Lock } from 'lucide-react';
+import { ShoppingCart, Lock } from 'lucide-react';
 import type { Product, Plan } from '@/types';
 import { getPrice } from '@/utils/pricing';
 import { createWhatsAppLink, createTelegramLink } from '@/utils/whatsapp';
@@ -125,36 +125,14 @@ export default function ProductCard({ product, onViewDetails }: ProductCardProps
     <div
       onClick={() => onViewDetails && onViewDetails(product, selectedPlanIndex)}
       className={cn(
-        "group relative rounded-3xl bg-white dark:bg-[#0c1527] border p-3 sm:p-3.5 shadow-sm transition-all duration-200 flex flex-col cursor-pointer overflow-hidden",
+        "shop-item group relative rounded-2xl bg-white dark:bg-[#0c1527] border p-3 sm:p-3.5 shadow-sm transition-all duration-200 flex flex-col cursor-pointer overflow-hidden",
         isOutOfStock
           ? "border-rose-500/30 dark:border-rose-500/20 opacity-90"
           : "border-slate-200/90 dark:border-white/10 hover:shadow-md dark:hover:border-blue-500/40"
       )}
     >
-      {/* Top Badges Row */}
-      <div className="flex items-center justify-between mb-2 gap-1.5">
-        <div
-          className={cn(
-            "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider shadow-sm",
-            isOutOfStock
-              ? "bg-rose-600 text-white shadow-rose-600/30"
-              : badgeText.includes('Most Selling') || badgeText.includes('Best Seller')
-                ? "bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white font-black shadow-orange-500/30 ring-1 ring-amber-400/50"
-                : "bg-blue-600 text-white font-bold"
-          )}
-        >
-          {!isOutOfStock && <Star size={10} className="fill-white" />}
-          <span>{badgeText}</span>
-        </div>
-        {product.plans.length > 1 && (
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-white/10">
-            {product.plans.length} Options
-          </span>
-        )}
-      </div>
-
       {/* Product Image Area — 1:1 Aspect Ratio with dynamic plan image */}
-      <div className="w-full aspect-square rounded-2xl overflow-hidden mb-2.5 relative bg-slate-900 shadow-sm border border-slate-100 dark:border-white/5">
+      <div className="w-full aspect-square rounded-xl overflow-hidden mb-4 relative bg-slate-900 shadow-sm border border-slate-100 dark:border-white/5">
         <img
           src={getAssetUrl(currentImage)}
           alt={product.name}
@@ -175,9 +153,15 @@ export default function ProductCard({ product, onViewDetails }: ProductCardProps
 
       {/* Product Title & Feature */}
       <div className="mb-1 flex-1">
-        <h3 className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white leading-tight truncate">
-          {product.name}
-        </h3>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-extrabold text-lg leading-tight">
+            <button className="text-left hover:text-blue-300">{product.name}</button>
+          </h3>
+          <span className={cn("text-[11px] font-bold rounded-lg px-2 py-1",
+            isOutOfStock ? "bg-rose-400/10 text-rose-300" : "bg-blue-400/10 text-blue-300")}>
+            {badgeText}
+          </span>
+        </div>
 
         {/* Feature highlight */}
         <div className="flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-300 font-medium mt-1 truncate">
@@ -231,7 +215,7 @@ export default function ProductCard({ product, onViewDetails }: ProductCardProps
           </span>
         </div>
         <div className="text-right flex-shrink-0">
-          <div className="font-black text-sm sm:text-base text-slate-900 dark:text-white tracking-tight">
+          <div className="font-extrabold text-lg text-slate-900 dark:text-white tracking-tight">
             {currentPrice}
           </div>
           {selectedPlan.normalPrice && (
@@ -244,7 +228,7 @@ export default function ProductCard({ product, onViewDetails }: ProductCardProps
 
       {/* Actions Row: Stepper, Add to Cart / Show Cart, WhatsApp, Telegram */}
       <div
-        className="flex items-center gap-1.5 sm:gap-2 pt-2.5 border-t border-slate-100 dark:border-white/5 w-full mt-auto"
+        className="flex items-center gap-1.5 sm:gap-2 pt-3 border-t border-slate-100 dark:border-white/5 w-full mt-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Quantity Stepper */}
@@ -295,7 +279,7 @@ export default function ProductCard({ product, onViewDetails }: ProductCardProps
         ) : (
           <button
             onClick={handleAddToCart}
-            className="flex-1 min-w-0 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-950 font-bold text-xs shadow-sm transition-all whitespace-nowrap"
+            className="flex-1 min-w-0 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-sm transition-all whitespace-nowrap"
             title="Add to Cart"
           >
             <ShoppingCart size={13} className="flex-shrink-0" />

@@ -8,7 +8,6 @@ import WhatsAppCTA from '@/components/home/WhatsAppCTA';
 export default function Footer() {
   return (
     <footer className="mt-8 border-t border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#050c18] text-slate-700 dark:text-slate-300 transition-colors">
-      {/* High-Resolution Order Banner with footer.png */}
       <WhatsAppCTA />
 
       <div className="container-main py-6 sm:py-8 border-t border-slate-200/50 dark:border-white/5">

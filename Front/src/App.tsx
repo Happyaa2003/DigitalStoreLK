@@ -27,7 +27,7 @@ import CartDrawer from '@/components/cart/CartDrawer';
 
 function PublicLayout() {
   return (
-    <>
+    <div className="storefront">
       <Header />
       <main>
         <Routes>
@@ -42,7 +42,7 @@ function PublicLayout() {
       <Footer />
       <CartDrawer />
       <WhatsAppButton />
-    </>
+    </div>
   );
 }
 

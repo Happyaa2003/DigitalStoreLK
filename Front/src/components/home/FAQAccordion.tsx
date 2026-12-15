@@ -21,7 +21,7 @@ export default function FAQAccordion() {
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
             Frequently Asked Questions
           </h2>
-          <p className="text-gray-500 max-w-lg mx-auto">
+          <p className="text-slate-400 max-w-lg mx-auto">
             Everything you need to know about ordering from DigitalStoreLK.
           </p>
         </motion.div>
@@ -59,7 +59,7 @@ export default function FAQAccordion() {
                   transition={{ duration: 0.2 }}
                   className={cn(
                     'flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center transition-colors',
-                    openId === faq.id ? 'bg-blue-500/20 text-blue-400' : 'bg-white/6 text-gray-500'
+                    openId === faq.id ? 'bg-blue-500/20 text-blue-400' : 'bg-white/6 text-slate-400'
                   )}
                 >
                   <ChevronDown size={15} />

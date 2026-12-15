@@ -14,10 +14,10 @@ export default function NotFoundPage() {
           404
         </div>
         <div className="text-6xl mb-6">🔍</div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-3">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-white mb-3">
           Looks like you took a wrong turn.
         </h1>
-        <p className="text-gray-500 text-lg max-w-md mx-auto mb-8">
+        <p className="text-slate-400 text-lg max-w-md mx-auto mb-8">
           The page you're looking for doesn't exist. Head back to the store to browse our products.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
