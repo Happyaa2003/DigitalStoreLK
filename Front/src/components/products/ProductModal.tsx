@@ -131,6 +131,9 @@ export default function ProductModal({
                   <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 uppercase tracking-wider">
                     {product.category}
                   </span>
+                  {product.badge === 'Best Seller' && !isOutOfStock && (
+                    <span className="bestseller">{product.badge}</span>
+                  )}
                   {isOutOfStock && (
                     <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black bg-rose-600 text-white uppercase tracking-wider shadow-sm">
                       Out of Stock

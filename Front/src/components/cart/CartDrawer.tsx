@@ -3,11 +3,27 @@ import { X, Trash2, ShoppingCart, MessageCircle, Send, ArrowRight } from 'lucide
 import { useCartStore } from '@/stores/cartStore';
 import { usePricingStore } from '@/stores/pricingStore';
 import storeConfig from '@/config/storeConfig.json';
+import { useProductStore } from '@/stores/productStore';
+import { getAssetUrl } from '@/utils/assets';
 import { getPrice } from '@/utils/pricing';
 
 export default function CartDrawer() {
-  const { items, isOpen, closeCart, removeItem, updateQuantity, clearCart } = useCartStore();
+  const { items: savedItems, isOpen, closeCart, removeItem, updateQuantity, clearCart } = useCartStore();
   const { region } = usePricingStore();
+  const products = useProductStore(state => state.products);
+
+  // Recheck saved carts against current prices and stock before creating order links.
+  const items = savedItems.map(item => {
+    const product = products.find(p => p.id === item.product.id);
+    const plan = product?.plans.find(p => p.id === item.selectedPlan.id);
+    return {
+      product: product ?? item.product,
+      selectedPlan: plan ?? item.selectedPlan,
+      quantity: item.quantity,
+      unavailable: !product || !plan || product.available === false || plan.available === false,
+    };
+  });
+  const hasUnavailable = items.some(item => item.unavailable);
 
   const generateWhatsAppMessage = () => {
     let msg = `Hello ${storeConfig.shopName}! I would like to place an order:%0A%0A`;
@@ -90,7 +106,7 @@ export default function CartDrawer() {
                     className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-[#131d33] border border-slate-200/80 dark:border-white/5"
                   >
                     <img
-                      src={item.product.image}
+                      src={getAssetUrl(item.selectedPlan.image || item.product.image)}
                       alt={item.product.name}
                       className="w-14 h-14 rounded-xl object-contain bg-white dark:bg-black/20 p-1 flex-shrink-0"
                     />
@@ -99,23 +115,27 @@ export default function CartDrawer() {
                       <div className="text-xs text-blue-600 dark:text-blue-400 font-semibold mt-0.5">
                         {item.selectedPlan.name} • {getPrice(item.selectedPlan.price, region)}
                       </div>
-                      <div className="flex items-center gap-2 mt-2">
-                        <div className="flex items-center bg-white dark:bg-black/30 rounded-lg border border-slate-200 dark:border-white/10 px-1.5 py-0.5">
-                          <button
-                            onClick={() => updateQuantity(item.product.id, item.selectedPlan.id, item.quantity - 1)}
-                            className="px-1.5 py-0.5 text-xs font-bold hover:text-blue-500"
-                          >
-                            -
-                          </button>
-                          <span className="px-2 text-xs font-bold">{item.quantity}</span>
-                          <button
-                            onClick={() => updateQuantity(item.product.id, item.selectedPlan.id, item.quantity + 1)}
-                            className="px-1.5 py-0.5 text-xs font-bold hover:text-blue-500"
-                          >
-                            +
-                          </button>
+                      {item.unavailable ? (
+                        <p className="text-sm font-bold text-rose-600 dark:text-rose-400">Out of stock</p>
+                      ) : (
+                        <div className="flex items-center gap-2 mt-2">
+                          <div className="flex items-center bg-white dark:bg-black/30 rounded-lg border border-slate-200 dark:border-white/10 px-1.5 py-0.5">
+                            <button
+                              onClick={() => updateQuantity(item.product.id, item.selectedPlan.id, item.quantity - 1)}
+                              className="px-1.5 py-0.5 text-xs font-bold hover:text-blue-500"
+                            >
+                              -
+                            </button>
+                            <span className="px-2 text-xs font-bold">{item.quantity}</span>
+                            <button
+                              onClick={() => updateQuantity(item.product.id, item.selectedPlan.id, item.quantity + 1)}
+                              className="px-1.5 py-0.5 text-xs font-bold hover:text-blue-500"
+                            >
+                              +
+                            </button>
+                          </div>
                         </div>
-                      </div>
+                      )}
                     </div>
                     <button
                       onClick={() => removeItem(item.product.id, item.selectedPlan.id)}
@@ -132,26 +152,32 @@ export default function CartDrawer() {
             {/* Footer with Checkout Options */}
             {items.length > 0 && (
               <div className="p-5 border-t border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-[#0e172a] space-y-3">
-                <a
-                  href={generateWhatsAppMessage()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2.5 py-3 px-5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition-all"
-                >
-                  <MessageCircle size={18} />
-                  Order via WhatsApp
-                  <ArrowRight size={16} />
-                </a>
+                {hasUnavailable ? (
+                  <p role="status" className="text-sm font-semibold">Remove out-of-stock items to continue.</p>
+                ) : (
+                  <>
+                    <a
+                      href={generateWhatsAppMessage()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full flex items-center justify-center gap-2.5 py-3 px-5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition-all"
+                    >
+                      <MessageCircle size={18} />
+                      Order via WhatsApp
+                      <ArrowRight size={16} />
+                    </a>
 
-                <a
-                  href={generateTelegramMessage()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2.5 py-2.5 px-5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm shadow-lg shadow-blue-600/25 transition-all"
-                >
-                  <Send size={16} />
-                  Order via Telegram
-                </a>
+                    <a
+                      href={generateTelegramMessage()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full flex items-center justify-center gap-2.5 py-2.5 px-5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm shadow-lg shadow-blue-600/25 transition-all"
+                    >
+                      <Send size={16} />
+                      Order via Telegram
+                    </a>
+                  </>
+                )}
 
                 <button
                   onClick={clearCart}

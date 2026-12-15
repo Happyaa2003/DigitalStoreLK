@@ -1,7 +1,7 @@
 ================================================================================
    DIGITALSTORE - COMPLETE PRODUCT & PRICING CATALOG
    Tagline: Smart Tools. Premium Access. Better You.
-   Generated: 2026-11-07
+   Generated: 2026-12-15
    WhatsApp: +94 72 151 0654 (https://wa.me/94721510654)
    Telegram: @DigitalStoreLK (https://t.me/DigitalStoreLK)
    Facebook: https://www.facebook.com/DigitalStoreLK
@@ -49,6 +49,7 @@ No.  Product Name                    Category            Starting Price (LK / GL
 34.  Steam Gaming Account (Random G  Gaming              LKR 990/= | $3.00
 35.  ChatGPT Plus (K12 Plus)         Education           LKR 2,500/= | .58
 36.  Figma Professional Edu – 1 Yea  Subscriptions       LKR 3,900/= | $11.82
+37.  ChatGPT Plus Private Account    AI & Productivity   LKR 1,500/= | $4.55
 
 
 ================================================================================
@@ -71,7 +72,7 @@ PAYMENT METHODS ACCEPTED
    Instructions: Send payment via PayPal to mihisarakaumadith@gmail.com, then share your transaction confirmation via WhatsApp (+94 72 151 0654) or Telegram (@DigitalStoreLK).
 
 ================================================================================
-DETAILED PRODUCT INFORMATION (ALL 26 PRODUCTS)
+DETAILED PRODUCT INFORMATION (ALL 37 PRODUCTS)
 ================================================================================
 
 ################################################################################
@@ -79,7 +80,7 @@ PRODUCT #1: COURSERA PLUS
 ################################################################################
 Product ID:           coursera-plus
 Category:             Education (education)
-Badge / Tag:          🔥 Most Selling • 300+ Orders
+Badge / Tag:          300+ Orders
 Status:               AVAILABLE IN STOCK
 Featured:             Yes (Homepage Featured)
 Display Order:        1
@@ -87,7 +88,7 @@ Image Asset:          /assets/products/coursera-plus-12-month-learning-bundle.pn
 Activation Type:      Own Email or Ready-Made Account
 
 Short Description:
-  Unlimited access to 7,000+ world-class courses, specializations & accredited university certificates. #1 Most Selling with 300+ Orders!
+  Unlimited access to 7,000+ world-class courses, specializations & accredited university certificates. 300+ orders.
 
 Full Description:
   Coursera Plus provides full unlimited learning access to top accredited courses, professional certificates from Google, IBM, Meta, and leading global universities. Over 300+ successful student orders with verified warranty.
@@ -1001,7 +1002,7 @@ PRODUCT #21: CANVA PRO
 Product ID:           canva-pro
 Category:             Subscriptions (subscriptions)
 Badge / Tag:          1 YEAR
-Status:               AVAILABLE IN STOCK
+Status:               OUT OF STOCK
 Featured:             Yes (Homepage Featured)
 Display Order:        29
 Image Asset:          /assets/products/canva-pro.png
@@ -1020,7 +1021,7 @@ AVAILABLE PLANS & PRICING:
   Sri Lanka Price:      LKR 300/=
   Global Price:         $0.91
   Plan Activation:      Own Email Activation
-  Plan Availability:    Available
+  Plan Availability:    Unavailable
   Plan Description:     Canva Pro 1 Year activated directly on your own personal email address
   Plan Specific Image:  /assets/products/canva-pro.png
   ----------------------------------------------------------------------------
@@ -1029,7 +1030,7 @@ AVAILABLE PLANS & PRICING:
   Sri Lanka Price:      LKR 1,500/=
   Global Price:         $4.55
   Plan Activation:      Admin Panel Access
-  Plan Availability:    Available
+  Plan Availability:    Unavailable
   Plan Description:     Canva Pro full Admin Panel access for 1 Year — invite and manage up to 500 team members
   Plan Specific Image:  /assets/products/canva-pro.png
   ----------------------------------------------------------------------------
@@ -1761,6 +1762,37 @@ Important Notes, Instructions & Warranty Policies:
   * Region: Global — works in all countries without restrictions
   * Fast delivery via WhatsApp or Telegram right after payment verification
   * Full replacement warranty throughout the active 1-year period
+
+
+################################################################################
+PRODUCT #37: CHATGPT PLUS PRIVATE ACCOUNT
+################################################################################
+Product ID:           chatgpt-plus-private
+Category:             AI & Productivity (ai)
+Badge / Tag:          Best Seller
+Status:               AVAILABLE IN STOCK
+Featured:             Yes (Homepage Featured)
+Display Order:        0
+Image Asset:          /assets/products/chatgpt-plus-private-1m.webp
+Activation Type:      Private Account
+
+Short Description:
+  One month of ChatGPT Plus on a private account.
+
+Full Description:
+  Get a private ChatGPT Plus account for one month. The account is for individual use and is not shared with other customers.
+
+AVAILABLE PLANS & PRICING:
+  ----------------------------------------------------------------------------
+  Plan 1: Private Account (Plan ID: chatgpt-plus-private-1m)
+  Duration:             1 Month
+  Sri Lanka Price:      LKR 1,500/=
+  Global Price:         $4.55
+  Plan Activation:      Private Account
+  Plan Availability:    Available
+  Plan Description:     One month of private ChatGPT Plus access.
+  Plan Specific Image:  /assets/products/chatgpt-plus-private-1m.webp
+  ----------------------------------------------------------------------------
 
 
 ================================================================================

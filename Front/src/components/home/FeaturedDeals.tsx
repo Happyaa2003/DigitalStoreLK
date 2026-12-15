@@ -12,8 +12,8 @@ export default function FeaturedDeals() {
   const [selectedPlanIndex, setSelectedPlanIndex] = useState<number>(0);
 
   const featuredIds = [
+    'chatgpt-plus-private',
     'coursera-plus',
-    'canva-pro',
     'windows-11-pro',
     'adobe-creative-cloud-all-apps',
     'office-365-plus',

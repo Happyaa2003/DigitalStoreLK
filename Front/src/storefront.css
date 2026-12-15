@@ -286,6 +286,15 @@
   border-radius: 50%;
   flex-shrink: 0;
 }
+.bestseller {
+  background: #fff0da;
+  color: #a33d05;
+  border-radius: 8px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.item-meta .bestseller::before { display: none; }
 .item-meta .stock { color: var(--good); }
 .item-meta .sold { color: var(--bad); }
 .item-meta span:last-child::before { background: currentColor; width: 6px; height: 6px; }

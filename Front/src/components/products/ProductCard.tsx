@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, ChevronDown, Minus, Plus, ShoppingCart } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Flame, Minus, Plus, ShoppingCart } from 'lucide-react';
 import type { Product, Plan } from '@/types';
 import categories from '@/data/categories.json';
 import { getPrice } from '@/utils/pricing';
@@ -41,7 +41,9 @@ export default function ProductCard({ product, onViewDetails }: ProductCardProps
       transition={{ duration: 0.35, ease: 'easeOut' }}
     >
       <div className="item-meta">
-        <span>{category}</span>
+        {product.badge === 'Best Seller' && !out ? (
+          <span className="bestseller"><Flame size={14} fill="currentColor" /> {product.badge}</span>
+        ) : <span>{category}</span>}
         <span className={out ? 'sold' : 'stock'}>{out ? 'Out of stock' : 'In stock'}</span>
       </div>
       <h3><button onClick={showDetails}>{product.name}</button></h3>

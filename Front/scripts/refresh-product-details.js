@@ -58,7 +58,7 @@ output += `   Email: ${storeConfig.payments.paypal.email}\n`;
 output += `   Instructions: ${storeConfig.payments.paypal.instructions}\n\n`;
 
 output += '='.repeat(80) + '\n';
-output += 'DETAILED PRODUCT INFORMATION (ALL 26 PRODUCTS)\n';
+output += `DETAILED PRODUCT INFORMATION (ALL ${products.length} PRODUCTS)\n`;
 output += '='.repeat(80) + '\n\n';
 
 products.forEach((p, index) => {
