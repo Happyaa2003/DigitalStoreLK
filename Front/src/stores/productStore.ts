@@ -2,10 +2,10 @@ import { create } from 'zustand';
 import defaultProducts from '@/data/products.json';
 import type { Product } from '@/types';
 
-const GITHUB_RAW_URL =
-  'https://raw.githubusercontent.com/Happyaa2003/DigitalStoreLK/main/Front/src/data/products.json';
-const CACHE_KEY = 'digitalstore-cached-products-v9';
-const CACHE_TIME_KEY = 'digitalstore-cached-products-time-v9';
+const CATALOG_URL =
+  'https://digitalstorelk-agent.digitalstorelk.workers.dev/storefront/products.json';
+const CACHE_KEY = 'digitalstore-cached-products-dashboard-v1';
+const CACHE_TIME_KEY = 'digitalstore-cached-products-time-dashboard-v1';
 
 // 1. Initial cached products from localStorage or bundled default
 function getInitialProducts(): Product[] {
@@ -36,6 +36,7 @@ export const useProductStore = create<ProductStore>((set, get) => ({
   lastUpdated: null,
 
   fetchLatest: async (force = false) => {
+    if (get().isLoading) return;
     // Avoid spamming requests if checked within the last 30 seconds unless forced
     const now = Date.now();
     const lastCheck = get().lastUpdated;
@@ -46,10 +47,9 @@ export const useProductStore = create<ProductStore>((set, get) => ({
     set({ isLoading: true });
 
     try {
-      // Bust cache with timestamp query param
-      const url = `${GITHUB_RAW_URL}?_t=${now}`;
-      const res = await fetch(url, {
-        cache: 'no-cache',
+      const res = await fetch(CATALOG_URL, {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(10000),
         headers: { Accept: 'application/json' },
       });
 
@@ -59,13 +59,10 @@ export const useProductStore = create<ProductStore>((set, get) => ({
 
       const data = await res.json();
       if (Array.isArray(data) && data.length > 0) {
-        // Only accept remote data if it has the updated SVG assets
-        const hasNewAssets = data.some((p: Product) => p.image && p.image.endsWith('.svg'));
-        if (!hasNewAssets) {
-          set({ isLoading: false });
-          return;
+        if (!data.every(p => p && typeof p.id === 'string' && typeof p.name === 'string' &&
+          Array.isArray(p.plans) && p.plans.length && p.plans.every((plan: Product['plans'][number]) => plan?.price))) {
+          throw new Error('Incomplete storefront catalog');
         }
-
         set({
           products: data as Product[],
           isLoading: false,
@@ -91,7 +88,7 @@ export const useProductStore = create<ProductStore>((set, get) => ({
 
 // Automatically trigger background fetch upon initial application load
 if (typeof window !== 'undefined') {
-  // Run on idle or immediately
+  window.addEventListener('focus', () => void useProductStore.getState().fetchLatest());
   setTimeout(() => {
     useProductStore.getState().fetchLatest();
   }, 100);
