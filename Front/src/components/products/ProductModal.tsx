@@ -28,6 +28,18 @@ export default function ProductModal({
   const { region: storeRegion } = usePricingStore();
   const { addItem, openCart } = useCartStore();
   const region = propRegion || storeRegion;
+  const origin = 'https://digitalstorelk-agent.digitalstorelk.workers.dev';
+  const [bankPlans, setBankPlans] = useState<string[]>([]);
+  useEffect(() => {
+    setBankPlans([]);
+    if (!product) return;
+    const controller = new AbortController();
+    fetch(origin + '/storefront/bank-plans', { signal: controller.signal, cache: 'no-store' })
+      .then(res => res.ok ? res.json() : [])
+      .then(ids => { if (!controller.signal.aborted && Array.isArray(ids)) setBankPlans(ids); })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [product]);
 
   useEffect(() => {
     if (product) {
@@ -52,6 +64,7 @@ export default function ProductModal({
   if (!product) return null;
 
   const selectedPlan: Plan = product.plans[selectedPlanIndex] ?? product.plans[0];
+  const currency = region === 'LK' ? 'LKR' : 'USD';
   const currentPrice = getPrice(selectedPlan?.price, region);
   const currentImage = getAssetUrl(selectedPlan?.image || product.image);
   const whatsappLink = createWhatsAppLink(product, selectedPlan, region);
@@ -229,6 +242,13 @@ export default function ProductModal({
               )}
             </div>
 
+            {!isOutOfStock && bankPlans.includes(selectedPlan.id + ':' + currency) && (
+              <a className="mx-4 mb-3 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white text-sm text-center font-bold p-3"
+                href={origin + '/checkout?plan=' + encodeURIComponent(selectedPlan.id) + '&currency=' + currency}
+                target="_blank" rel="noopener noreferrer">
+                Pay by bank transfer · {currentPrice} ↗
+              </a>
+            )}
             {/* Action buttons footer */}
             <div className="dialog-actions p-3 sm:p-5 border-t border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-[#070e1c]">
               {isOutOfStock ? (
